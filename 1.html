@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caja Nacional de Salud - CNS Bolivia</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:wght@700&display=swap');
+        
+        :root {
+            --azul: #003087;
+            --rojo: #c8102e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.7;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--azul), #0050b0);
+            color: white;
+            padding: 2.5rem 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .logo-cns {
+            width: 150px;
+            height: 150px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.8rem;
+            font-weight: bold;
+            color: var(--azul);
+            border: 8px solid white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+        }
+        
+        .tagline {
+            font-size: 1.4rem;
+            margin-top: 10px;
+            opacity: 0.95;
+        }
+        
+        nav {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--azul);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--rojo);
+        }
+        
+        .hero {
+            height: 520px;
+            background: linear-gradient(rgba(0, 48, 135, 0.75), rgba(0, 48, 135, 0.75)), 
+                        url('https://picsum.photos/id/1077/1920/1080') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h2 {
+            color: var(--azul);
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        h2:after {
+            content: '';
+            width: 90px;
+            height: 4px;
+            background: var(--rojo);
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-12px);
+        }
+        
+        .card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .feature {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        
+        .historia {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background: var(--azul);
+            color: white;
+            text-align: center;
+            padding: 70px 20px 40px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--rojo);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        
+        .btn:hover {
+            background: #a00;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-cns">CNS</div>
+        <h1>CAJA NACIONAL DE SALUD</h1>
+        <p class="tagline">Seguridad Social en Salud • Bolivia</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#historia">Historia</a></li>
+            <li><a href="#beneficios">Beneficios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h2>Tu salud es nuestra prioridad</h2>
+            <p style="font-size: 1.5rem;">Más de 2 millones de bolivianos protegidos con atención médica integral</p>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios">
+        <h2>Nuestros Servicios Principales</h2>
+        <div class="info-grid">
+            <div class="card">
+                <img src="A.jpeg" alt="Atención Médica">
+                <div class="card-content">
+                    <h3>Atención Médica Integral</h3>
+                    <p>Consultas externas, emergencias 24/7, hospitalización, cirugías y especialidades médicas en toda la red nacional de hospitales y policlínicos.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="B.jpg" alt="Prevención">
+                <div class="card-content">
+                    <h3>Programas Preventivos</h3>
+                    <p>Vacunación completa, control prenatal, detección temprana de cáncer, odontología, nutrición y campañas de salud pública.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="C.jpg" alt="Farmacia">
+                <div class="card-content">
+                    <h3>Farmacia y Medicamentos</h3>
+                    <p>Entrega gratuita o a bajo costo de medicamentos esenciales, insumos y tratamientos especializados.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HISTORIA -->
+    <section id="historia" style="background: #f4f6f9;">
+        <h2>Nuestra Historia</h2>
+        <div class="historia">
+            <p>La <strong>Caja Nacional de Salud (CNS)</strong> fue creada en 1956 como institución de seguridad social encargada de brindar protección en salud a los trabajadores del sector público y privado de Bolivia.</p>
+            <br>
+            <p>Con más de <strong>68 años</strong> de servicio, la CNS cuenta con una extensa red de atención que incluye hospitales de tercer nivel, policlínicos y centros de salud en los 9 departamentos del país.</p>
+        </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section id="beneficios">
+        <h2>Beneficios para los Asegurados</h2>
+        <div class="features">
+            <div class="feature">
+                <h3>✅ Atención Ambulatoria</h3>
+                <p>Consultas médicas generales y especializadas.</p>
+            </div>
+            <div class="feature">
+                <h3>✅ Hospitalización</h3>
+                <p>Cobertura completa en salas y UTI.</p>
+            </div>
+            <div class="feature">
+                <h3>✅ Maternidad</h3>
+                <p>Control prenatal, parto y atención al recién nacido.</p>
+            </div>
+            <div class="feature">
+                <h3>✅ Jubilados y Derechohabientes</h3>
+                <p>Continuidad de cobertura para familias y personas retiradas.</p>
+            </div>
+            <div class="feature">
+                <h3>✅ Rehabilitación</h3>
+                <p>Fisioterapia y terapias de recuperación.</p>
+            </div>
+            <div class="feature">
+                <h3>✅ Salud Ocupacional</h3>
+                <p>Prevención de riesgos laborales.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" style="background: white;">
+        <h2>Información de Contacto</h2>
+        <div style="text-align: center; max-width: 700px; margin: 0 auto; font-size: 1.15rem;">
+            <p><strong>Central de Atención Telefónica:</strong> <strong>800-10-1100</strong></p>
+            <p><strong>Emergencias Médicas:</strong> <strong>165</strong> (gratuito las 24 horas)</p>
+            <p><strong>Sitio Web Oficial:</strong> <a href="https://www.cns.gob.bo" target="_blank">www.cns.gob.bo</a></p>
+            <p><strong>Dirección Nacional:</strong> Avenida Mariscal Santa Cruz, La Paz, Bolivia</p>
+            
+            <a href="https://www.cns.gob.bo" target="_blank" class="btn">Ir al Sitio Oficial</a>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Caja Nacional de Salud (CNS)</strong> — Institución de Seguridad Social en Salud</p>
+        <p style="margin-top: 15px; opacity: 0.9;">Protegiendo la salud de los bolivianos desde 1956</p>
+        <p style="margin-top: 30px; font-size: 0.9rem;">© 2026 Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>
